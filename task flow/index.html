@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Smart Task Manager</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">✓</span>
+                <h2>TaskFlow</h2>
+            </div>
+
+            <nav class="navigation">
+
+                <p class="nav-heading">MENU</p>
+
+                <a href="#" class="nav-link active" data-view="dashboard">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#" class="nav-link" data-view="all">
+                    <span>☰</span> All Tasks
+                </a>
+
+                <a href="#" class="nav-link" data-view="today">
+                    <span>☀</span> My Day
+                </a>
+
+                <a href="#" class="nav-link" data-view="upcoming">
+                    <span>▣</span> Upcoming
+                </a>
+
+                <a href="#" class="nav-link" data-view="important">
+                    <span>★</span> Important
+                </a>
+
+                <a href="#" class="nav-link" data-view="completed">
+                    <span>✓</span> Completed
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <button class="theme-button" id="themeToggle">
+                    <span>◐</span>
+                    <span>Dark Mode</span>
+                </button>
+
+                <div class="profile">
+                    <div class="profile-avatar">U</div>
+
+                    <div>
+                        <h4>My Workspace</h4>
+                        <p>Personal Account</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="top-header">
+
+                <div>
+                    <p class="date-text" id="currentDate"></p>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p class="welcome-text">
+                        Welcome back! Let's organize your day.
+                    </p>
+                </div>
+
+                <div class="header-actions">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search tasks..."
+                        >
+                    </div>
+
+                    <button class="add-button" id="openTaskModal">
+                        + Add Task
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD STATISTICS -->
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">☰</div>
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Completed</p>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Pending</p>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">!</div>
+                    <p>Overdue</p>
+                    <h2 id="overdueTasks">0</h2>
+                </div>
+
+            </section>
+
+
+            <!-- PROGRESS SECTION -->
+            <section class="progress-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Your Progress</h2>
+                        <p>Track your productivity</p>
+                    </div>
+
+                    <span id="progressPercentage">0%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+            </section>
+
+
+            <!-- TASK SECTION -->
+            <section class="task-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2 id="taskSectionTitle">Your Tasks</h2>
+                        <p>Manage and organize your activities</p>
+                    </div>
+
+                    <select id="sortTasks">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="priority">Priority</option>
+                        <option value="dueDate">Due Date</option>
+                    </select>
+
+                </div>
+
+
+                <!-- TASK FILTERS -->
+                <div class="filter-container">
+
+                    <button class="filter-button active" data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter-button" data-filter="pending">
+                        Pending
+                    </button>
+
+                    <button class="filter-button" data-filter="completed">
+                        Completed
+                    </button>
+
+                </div>
+
+
+                <!-- TASK LIST -->
+                <div id="taskList" class="task-list">
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">✓</div>
+
+                        <h3>No tasks yet!</h3>
+
+                        <p>
+                            Start organizing your day by creating your first task.
+                        </p>
+
+                        <button class="add-button" id="emptyAddButton">
+                            + Create Your First Task
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <p>Made with ♥ using TaskFlow</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- ADD / EDIT TASK MODAL -->
+    <div class="modal-overlay" id="taskModal">
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2 id="modalTitle">Create New Task</h2>
+                    <p>Fill in the details below.</p>
+                </div>
+
+                <button class="close-button" id="closeTaskModal">
+                    &times;
+                </button>
+
+            </div>
+
+
+            <form id="taskForm">
+
+                <input type="hidden" id="taskId">
+
+                <label for="taskTitle">Task Title *</label>
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="What do you need to do?"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="taskDescription">Description</label>
+                <textarea
+                    id="taskDescription"
+                    placeholder="Add some details..."
+                    rows="3"
+                    maxlength="500"
+                ></textarea>
+
+
+                <div class="form-row">
+
+                    <div>
+                        <label for="taskDate">Due Date</label>
+                        <input type="date" id="taskDate">
+                    </div>
+
+                    <div>
+                        <label for="taskPriority">Priority</label>
+                        <select id="taskPriority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <label for="taskCategory">Category</label>
+
+                <select id="taskCategory">
+                    <option value="Personal">Personal</option>
+                    <option value="Education">Education</option>
+                    <option value="Work">Work</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
+
+
+                <div class="modal-actions">
+
+                    <button type="button" class="cancel-button" id="cancelTask">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="add-button">
+                        Save Task
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
